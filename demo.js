@@ -73,7 +73,7 @@
     return cv;
   }
 
-  var REPO = "abdu7rahman/reactive_autonomous_nav";
+  var REPO = "abdu11rahman/reactive_autonomous_nav";
   var BRANCHES = ["main", "feat/complete-planners"];   // fallback if main moves
   var MODULES = {
     astar:      { file: "astar_planner.py",      cls: "AStarPlannerNode",      call: "_astar" },
@@ -89,7 +89,7 @@
   // scene.py builds synthetic RealSense frames. Both are laid into the Pyodide
   // filesystem at their repo paths so they import unmodified.
   var ARM = {
-    repo: "abdu7rahman/motion-replanning-ur12e",
+    repo: "abdu11rahman/motion-replanning-ur12e",
     branch: "main",
     files: ["tests/harness.py", "tests/scene.py",
             "reactive_replanning_ur12e/reactive_replanning.py"]
@@ -99,7 +99,7 @@
      it there is no MuJoCo to stand up, and the three modules run here as they
      run on the robot. */
   var FORESEE = {
-    repo: "abdu7rahman/motion-replanning-ur12e",
+    repo: "abdu11rahman/motion-replanning-ur12e",
     branch: "main",
     files: ["predictive_replanning/ur12e.py",
             "predictive_replanning/predict.py",

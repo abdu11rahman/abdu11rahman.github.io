@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abdu7rahman.github.io/sitemap.xml
+Sitemap: https://abdu11rahman.github.io/sitemap.xml

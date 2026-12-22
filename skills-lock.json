@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "seo-autopilot": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "a6fd7f3f65147d7989e3d31496a662b1df589ed24a40542e91d562364fd08a49",
+      "skillPath": "seo/seo-autopilot/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

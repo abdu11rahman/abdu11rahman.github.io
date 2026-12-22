@@ -19,7 +19,7 @@
  */
 const BASE = process.env.BASE || "http://127.0.0.1:8788";
 const SECRET = process.env.SESSION_SECRET || "test-session-secret-do-not-use-in-production";
-const ORIGIN = "https://abdu7rahman.github.io";
+const ORIGIN = "https://abdu11rahman.github.io";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, detail = "") =>
@@ -83,12 +83,12 @@ async function up() {
     const r3 = await fetch(BASE + "/api/stats", { headers: { cookie: "admin_session=garbage" } });
     ok("a garbage cookie is 401", r3.status === 401, String(r3.status));
 
-    const tampered = (await session({ login: "abdu7rahman", id: 78921503, exp: Date.now() + 3e5 }))
+    const tampered = (await session({ login: "abdu11rahman", id: 78921503, exp: Date.now() + 3e5 }))
       .replace(/.$/, c => (c === "A" ? "B" : "A"));
     const r4 = await fetch(BASE + "/api/stats", { headers: { cookie: "admin_session=" + tampered } });
     ok("a tampered signature is 401", r4.status === 401, String(r4.status));
 
-    const expired = await session({ login: "abdu7rahman", id: 78921503, exp: Date.now() - 1000 });
+    const expired = await session({ login: "abdu11rahman", id: 78921503, exp: Date.now() - 1000 });
     const r5 = await fetch(BASE + "/api/stats", { headers: { cookie: "admin_session=" + expired } });
     ok("an expired session is 401", r5.status === 401, String(r5.status));
 
@@ -140,7 +140,7 @@ async function up() {
 
   console.log("\nD. and the numbers that come back");
   {
-    const cookie = "admin_session=" + await session({ login: "abdu7rahman", id: 78921503, exp: Date.now() + 3e5 });
+    const cookie = "admin_session=" + await session({ login: "abdu11rahman", id: 78921503, exp: Date.now() + 3e5 });
     const res = await fetch(BASE + "/api/stats?days=30", { headers: { cookie } });
     ok("a valid session gets 200", res.status === 200, String(res.status));
     const s = await res.json();
@@ -171,7 +171,7 @@ async function up() {
     const dash = await fetch(BASE + "/", { headers: { cookie } });
     const body = await dash.text();
     ok("the dashboard renders for a valid session", dash.status === 200, String(dash.status));
-    ok("and names the account", body.includes("abdu7rahman"));
+    ok("and names the account", body.includes("abdu11rahman"));
     ok("and is noindex", body.includes("noindex"));
     ok("and sets a strict CSP", (dash.headers.get("content-security-policy") || "").includes("default-src 'none'"));
     ok("and refuses to be framed", dash.headers.get("x-frame-options") === "DENY");
@@ -184,7 +184,7 @@ async function up() {
 
   console.log("\nF. history is kept, and returning readers are visible");
   {
-    const cookie = "admin_session=" + await session({ login: "abdu7rahman", id: 78921503, exp: Date.now() + 3e5 });
+    const cookie = "admin_session=" + await session({ login: "abdu11rahman", id: 78921503, exp: Date.now() + 3e5 });
 
     // The same browser twice is one visitor now. Under the old daily-rotating
     // salt this was unanswerable by construction.
@@ -207,7 +207,7 @@ async function up() {
 
   console.log("\nH. comments");
   {
-    const cookie = "admin_session=" + await session({ login: "abdu7rahman", id: 78921503, exp: Date.now() + 3e5 });
+    const cookie = "admin_session=" + await session({ login: "abdu11rahman", id: 78921503, exp: Date.now() + 3e5 });
     const say = (payload, { origin = ORIGIN, ua = "commenter" } = {}) =>
       fetch(BASE + "/c", {
         method: "POST",
@@ -264,7 +264,7 @@ async function up() {
 
   console.log("\nI. crawlers are flagged, not counted");
   {
-    const cookie = "admin_session=" + await session({ login: "abdu7rahman", id: 78921503, exp: Date.now() + 3e5 });
+    const cookie = "admin_session=" + await session({ login: "abdu11rahman", id: 78921503, exp: Date.now() + 3e5 });
     const human = await (await fetch(BASE + "/api/stats?days=all", { headers: { cookie } })).json();
     const before = human.totals.visits;
 

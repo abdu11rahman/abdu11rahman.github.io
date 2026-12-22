@@ -12,7 +12,7 @@
 #
 #   1. Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 #      Until then the build runs and the deploy job is skipped.
-#   2. A private repository, abdu7rahman/mood-kit (or name another in the
+#   2. A private repository, abdu11rahman/mood-kit (or name another in the
 #      Actions variable MOOD_KIT_REPO), holding the two downloads from
 #      https://libraries.dev/mood-recognition, unzipped.
 #   3. A fine-grained token with read-only Contents on that repository and no
@@ -59,7 +59,7 @@ jobs:
         if: env.HAS_KIT == 'true'
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.MOOD_KIT_REPO || 'abdu7rahman/mood-kit' }}
+          repository: ${{ vars.MOOD_KIT_REPO || 'abdu11rahman/mood-kit' }}
           token: ${{ secrets.MOOD_KIT_TOKEN }}
           path: .mood-kit
           persist-credentials: false

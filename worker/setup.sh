@@ -93,7 +93,7 @@ if [ -z "$CLIENT_ID" ]; then
     Open:  https://github.com/settings/applications/new
 
       Application name            anything, e.g. Portfolio traffic
-      Homepage URL                https://abdu7rahman.github.io
+      Homepage URL                https://abdu11rahman.github.io
       Authorization callback URL  $URL/callback
 
     Register it. On the next screen copy the Client ID, then press
@@ -188,7 +188,7 @@ cat <<TXT
 $bold Done. $off
 
   Dashboard   $URL
-  Sign in as  abdu7rahman -- any other GitHub account is refused
+  Sign in as  abdu11rahman -- any other GitHub account is refused
 
   Two things left, and they are both yours:
 

@@ -1,8 +1,8 @@
 # portfolio
 
-[![site](https://img.shields.io/badge/site-abdu7rahman.github.io-a1192b?style=flat-square)](https://abdu7rahman.github.io)
-[![code size](https://img.shields.io/github/languages/code-size/abdu7rahman/abdu7rahman.github.io?style=flat-square)](https://github.com/abdu7rahman/abdu7rahman.github.io)
-[![last commit](https://img.shields.io/github/last-commit/abdu7rahman/abdu7rahman.github.io?style=flat-square)](https://github.com/abdu7rahman/abdu7rahman.github.io/commits/main)
+[![site](https://img.shields.io/badge/site-abdu11rahman.github.io-a1192b?style=flat-square)](https://abdu11rahman.github.io)
+[![code size](https://img.shields.io/github/languages/code-size/abdu11rahman/abdu11rahman.github.io?style=flat-square)](https://github.com/abdu11rahman/abdu11rahman.github.io)
+[![last commit](https://img.shields.io/github/last-commit/abdu11rahman/abdu11rahman.github.io?style=flat-square)](https://github.com/abdu11rahman/abdu11rahman.github.io/commits/main)
 
 Served by GitHub Pages from this repository's root. The site has no build step of its own: the
 Pages workflow copies it as it is, and only adds Mood recognition when its kit is available (see
@@ -69,7 +69,7 @@ and `tools/build_site.mjs` bundles the two into `mood.js` on the deployed site o
 kit the build is this repository unchanged. Three things switch it on, all in GitHub settings:
 
 1. **Pages source.** Settings, Pages, Build and deployment, Source: GitHub Actions.
-2. **The kit.** A private repository `abdu7rahman/mood-kit` (or another, named in the Actions
+2. **The kit.** A private repository `abdu11rahman/mood-kit` (or another, named in the Actions
    variable `MOOD_KIT_REPO`) holding the two downloads from libraries.dev, unzipped.
 3. **Access.** A fine-grained token with read-only Contents on that repository only, saved as
    the Actions secret `MOOD_KIT_TOKEN`.

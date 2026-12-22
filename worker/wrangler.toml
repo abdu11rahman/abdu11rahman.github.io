@@ -7,8 +7,8 @@ compatibility_date = "2025-01-01"
 # `wrangler secret put` and live in Cloudflare, never in the repository. That
 # split is the only reason this repository can stay public.
 [vars]
-SITE_ORIGIN    = "https://abdu7rahman.github.io"
-ADMIN_LOGIN    = "abdu7rahman"
+SITE_ORIGIN    = "https://abdu11rahman.github.io"
+ADMIN_LOGIN    = "abdu11rahman"
 ADMIN_USER_ID  = "78921503"
 RETENTION_DAYS = "0"   # 0 keeps everything; the dashboard is for the long view
 # From the GitHub OAuth app; public by design, it travels in the authorize URL.

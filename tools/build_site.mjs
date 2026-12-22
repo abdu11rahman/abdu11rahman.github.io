@@ -21,7 +21,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = ["index.html", "demo.html"];
-const SKIP = new Set([".git", ".github", ".mood-kit", "node_modules", "_site"]);
+// seo/ and .claude/ are the SEO routine's working notes and its skill, not pages.
+const SKIP = new Set([".git", ".github", ".mood-kit", "node_modules", "_site", "seo", ".claude", "skills-lock.json"]);
 const CODE = /\.(ts|tsx|js|mjs)$/;
 
 function sig() {

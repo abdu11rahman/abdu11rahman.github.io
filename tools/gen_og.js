@@ -60,7 +60,7 @@ const ROLE = [
   'MS Robotics, Northeastern University, 2027',
   'Advanced Robotics and AI Intern, Siemens',
 ];
-const SITE = 'abdu7rahman.github.io';
+const SITE = 'abdu11rahman.github.io';
 const INSIDE = 'Selected projects · Measurements · Interactive demos';
 
 function card(css) {

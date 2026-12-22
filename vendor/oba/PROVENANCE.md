@@ -2,7 +2,7 @@
 
 These files are copied, unmodified, from a private repository:
 
-    github.com/abdu7rahman/orchestrated-bimanual-assembly
+    github.com/abdu11rahman/orchestrated-bimanual-assembly
     ref     refs/heads/feat/pi05-assembly-port
     commit  f3bc3ee2f9b6fb07a442e794cabdc2a16c533086
     date    2026-08-12

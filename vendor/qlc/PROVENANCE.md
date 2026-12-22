@@ -2,7 +2,7 @@
 
 These files are copied, unmodified, from a private repository:
 
-    github.com/abdu7rahman/quadruped-learned-cost
+    github.com/abdu11rahman/quadruped-learned-cost
     ref     refs/heads/main
     commit  cdc287cb30a8a82b45b60fc44d2b74e2685c48b8
     date    2026-08-12

@@ -1,6 +1,6 @@
 # Traffic
 
-The dashboard behind `abdu7rahman.github.io/admin`, and the thing that collects
+The dashboard behind `abdu11rahman.github.io/admin`, and the thing that collects
 what it shows.
 
 It exists as a worker rather than as a page on the site because GitHub Pages is
@@ -65,7 +65,7 @@ each step.
 **1. A GitHub OAuth app** &mdash; <https://github.com/settings/developers> &rarr;
 *New OAuth App*.
 
-- Homepage URL: `https://abdu7rahman.github.io`
+- Homepage URL: `https://abdu11rahman.github.io`
 - Authorization callback URL: `https://portfolio-analytics.<your-subdomain>.workers.dev/callback`
 
 You will not know the exact worker URL until step 4, so put a placeholder in and

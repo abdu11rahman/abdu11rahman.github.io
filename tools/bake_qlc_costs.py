@@ -105,7 +105,7 @@ def main():
 
     suite = course_suite(N_COURSES, seed=SEED)
     index = {
-        "source": "github.com/abdu7rahman/quadruped-learned-cost",
+        "source": "github.com/abdu11rahman/quadruped-learned-cost",
         "commit": commit,
         "seed": SEED,
         "resolution": suite[0].resolution,

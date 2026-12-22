@@ -239,13 +239,13 @@ const srv = http.createServer((rq, rs) => {
     const before = sent.length;
     await p.evaluate(() => {
       const a = document.createElement('a');
-      a.href = 'https://github.com/abdu7rahman/reactive_autonomous_nav?token=SECRET&x=1';
+      a.href = 'https://github.com/abdu11rahman/reactive_autonomous_nav?token=SECRET&x=1';
       a.textContent = 'x'; document.body.appendChild(a); a.click();
     });
     await p.waitForTimeout(1200);
     const out = sent.slice(before).find(e => e.kind === 'outbound');
     ok('an outbound click is recorded', !!out, kinds(sent.slice(before)));
-    ok('the host and path are kept', out && out.label.startsWith('github.com/abdu7rahman'), JSON.stringify(out));
+    ok('the host and path are kept', out && out.label.startsWith('github.com/abdu11rahman'), JSON.stringify(out));
     ok('the query string is not', out && out.label.indexOf('SECRET') < 0 && out.label.indexOf('?') < 0, JSON.stringify(out));
     await c.close();
   }
