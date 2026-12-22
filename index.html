@@ -188,19 +188,21 @@
 
   <article class="proj" id="rfm">
     <h4 class="proj__t">Robot foundation model</h4>
-    <p class="proj__d">Two models of its own on one action space. v1 is a VLA: a Molmo2-ER
-       backbone with a flow-matching action expert, a latent world model and a competence head.
-       v2 is Rolling-WAM, a world action model that denoises actions and imagined future frames
-       together. Both carry the same embodied reasoner, a small language model tuned with GRPO
-       on questions mined from the episodes, and an orchestration layer sits above them that
-       never touches the weights. Every robot writes into one 32-D action space with a
-       per-embodiment mask. Neither model has completed the task yet; v1 is 0 of 16, and the
-       reasoner has not been trained to a result. What the repository has measured comes from
-       its external baseline: a LoRA fine-tune of <strong>&pi;0.5 lifts 93 of 100</strong> in
-       simulation where the released checkpoint manages 51, and a competence head on its
-       features separates its failures at AUROC 0.932.</p>
-    <p class="proj__r"><strong>Results.</strong> &pi;0.5 LoRA lifts 93 of 100 in simulation (released checkpoint: 51); competence head AUROC 0.932; own models at a result: 0 of 2.</p>
-    <p class="proj__m">PyTorch &middot; flow matching &middot; GRPO &middot; &pi;0.5 / openpi &middot; Pydantic &middot; RDT-style action space</p>
+    <p class="proj__d">One model where actions are a first-class modality next to images,
+       video and language, rebuilt from a published report with every detail traced to the
+       paper, a cited source, or marked as its own choice. A Qwen3 backbone, written out and
+       checked against the reference implementation, shares attention with two experts: a
+       flow-matching generation expert for action chunks and future video, and a value expert
+       whose advantage estimate conditions the policy. The experts read the backbone&rsquo;s cache
+       detached, the vision encoder trains from scratch in its own stage, and observations are
+       block-causal over frames, so the rolling cache at inference reproduces training exactly,
+       which a test checks. It has not completed a task yet. A small version trained on CPU over
+       144 recorded toolbox episodes did worse on held-out episodes than holding still, and an
+       ablation showed why: real, blank and swapped camera images gave the same error to four
+       decimals, so it had learned to ignore its cameras. The vision stage, which trains the
+       encoder on its own before the policy, is the next run.</p>
+    <p class="proj__r"><strong>Results.</strong> No task completed yet. Held-out action error 0.088 against 0.058 for holding still; image ablation: identical error with real, blank or swapped images.</p>
+    <p class="proj__m">PyTorch &middot; flow matching &middot; Qwen3 &middot; mixture of transformers &middot; LeRobot &middot; Pydantic</p>
     <p class="proj__l"><a href="demo.html#space">Read the action space</a></p>
   </article>
 
