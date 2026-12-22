@@ -153,7 +153,6 @@ jobs:
             // replace patches the comment and leaves the real one empty.
             const edits = [
               ["index.html", /data-analytics="[^"]*"/g,       `data-analytics="${url}/e"`],
-              ["demo.html",  /data-analytics="[^"]*"/g,       `data-analytics="${url}/e"`],
               ["admin.html", /^(\s*)var WORKER = "[^"]*";/gm, `$1var WORKER = "${url}";`],
             ];
             let failed = 0;

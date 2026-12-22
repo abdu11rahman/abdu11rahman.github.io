@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Contrast gates for the site's two palettes, read out of the CSS that ships.
+"""Contrast gates for the site's palette, read out of the CSS that ships.
 
 - site.css: the home page, the 404 page and the admin forward.
-- demo.css: the remap at the top of the file, which points the tokens that
-  style.css, demo.css and demo.js's canvases read onto the same white, ink
-  and red as site.css.
 
 Every pair that carries text is checked at the floor its role needs: prose at
 7:1, metadata at 4.5:1, links at 4.5:1, and white type on the red at 4.5:1.
@@ -62,24 +59,12 @@ PAIRS = {
         ("--paper", "--red",     4.5, "white type on the red button"),
         ("--paper", "--red-2",   4.5, "white type on the hovered button"),
     ],
-    "demo.css": [
-        ("--ink",    "--paper",    7.0, "prose on a plate"),
-        ("--ink",    "--paper-2",  7.0, "prose on a recessed band"),
-        ("--ink-2",  "--paper",    7.0, "secondary prose"),
-        ("--ink-3",  "--paper",    4.5, "muted labels"),
-        ("--ink-3",  "--paper-2",  4.5, "muted labels on a band"),
-        ("--signal", "--paper",    4.5, "links and the live trace"),
-        ("--signal", "--signal-w", 4.5, "a link on its own wash"),
-        ("--accent", "--paper",    4.5, "the second categorical"),
-        ("--paper",  "--signal",   4.5, "white type on a solid button"),
-    ],
 }
 
 # Hairlines are meant to be felt, not seen: too low and they vanish, too high
 # and they become heavy dividers.
 HAIRLINES = {
     "site.css": [("--rule", "--paper", 1.05, 1.4), ("--rule-2", "--paper", 1.15, 1.9), ("--rule", "--paper-2", 1.02, 1.3)],
-    "demo.css": [("--rule", "--paper", 1.05, 1.4), ("--rule-2", "--paper", 1.15, 1.9)],
 }
 
 

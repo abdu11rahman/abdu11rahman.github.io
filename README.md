@@ -8,38 +8,32 @@ Served by GitHub Pages from this repository's root. The site has no build step o
 Pages workflow copies it as it is, and only adds Mood recognition when its kit is available (see
 below).
 
-- **`index.html`** is the home page: about, selected projects, the measured results,
-  experience and education, and skills. It is plain HTML in one stylesheet, **`site.css`**,
+- **`index.html`** is the whole site: an academic homepage with about, news, research
+  (selected projects and what each measured), benchmarks, education and experience, and skills. It is plain HTML in one stylesheet, **`site.css`**,
   which `404.html` and `admin.html` share, with one self-hosted font and two small scripts:
   `analytics.js`, the page-view beacon, and `video.js`, which plays the hardware run in place
   on a click and calls nobody before it.
-- **`demo.html`** runs some of the repositories in the browser through Pyodide. Three demos
-  fetch their Python from GitHub as the page loads; three run copies of private repositories,
-  each recorded in `vendor/*/PROVENANCE.md` with its commit and a SHA-256 per file. `style.css`
-  and `demo.css` style it, and `demo.js` and `lab.js` drive it.
 - **`404.html`**, and **`admin.html`**, which forwards to the traffic dashboard. The dashboard is
   the Cloudflare worker in `worker/`.
 - **`written.html`** forwards to the root, where the written page now lives, and **`sw.js`**
   retires the service worker the old WebGL building installed. The building and the written
   page's 3D world are both gone.
 
-The baked files under `assets/` come from `tools/`: `bake_arm.py` (the UR12e and Hand-E mesh
-the arm demos draw), `bake_qlc_costs.py` (the Go2 course cost fields) and `gen_og.js` (the
-social card, and `apple-touch-icon.png` at the root, rendered from `favicon.svg`).
+`tools/gen_og.js` renders the social card (`assets/og.png`) and `apple-touch-icon.png` from
+`favicon.svg`.
 
 ## Design
 
 An academic homepage, deliberately plain: white paper, near-black ink and one red
 (`#a1192b`, 7.8:1 on white) for headings, links and the rule along the top. The text is set
 in STIX Two Text, self-hosted as a single variable woff2 (`assets/fonts/`, SIL Open Font
-License); the demo page's controls and readouts keep the system sans and mono. Tables are three-rule booktabs, the experience list is a two-column CV, and nothing
-moves. `tools/check_contrast.py` holds every text colour in `site.css` and `demo.css` to its
+License). Tables are three-rule booktabs, the experience list is a two-column CV, and nothing
+moves. `tools/check_contrast.py` holds every text colour in `site.css` to its
 WCAG floor, so a token change that fails one fails the gate.
 
 ## Search
 
-`robots.txt` lets every crawler in and points at `sitemap.xml`, which lists the home page, the
-demos page and the CV. The pages that should stay out of results (`admin.html`, `404.html`,
+`robots.txt` lets every crawler in and points at `sitemap.xml`, which lists the home page and the CV. The pages that should stay out of results (`admin.html`, `404.html`,
 `written.html`) carry a `noindex` tag instead of a Disallow line, because a crawler has to fetch
 a page to read it. The home page's JSON-LD describes the site (`WebSite`, where Google takes
 the site name from), the page (`ProfilePage`) and the person (`Person`, tied to the GitHub and
@@ -57,8 +51,7 @@ Run `python3 tools/stamp.py` after changing any stamped file; `--check` fails on
 ## Mood recognition
 
 When a reader looks lost, confused or stuck, a card in the corner offers a way out: the
-selected projects, the demos page, the CV, email. On the demos page, pressing Run while Python
-is still loading gets the reason instead. The reading comes from Jakub Antalík's
+research section, the CV, email. The reading comes from Jakub Antalík's
 [Mood recognition](https://libraries.dev/mood-recognition), a small on-device model that reads
 how the pointer moves, presses and scrolls. Nothing leaves the page.
 

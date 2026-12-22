@@ -52,7 +52,7 @@ function serve(dir) {
   console.log('A. the build');
   execFileSync('node', [path.join(__dirname, 'build_site.mjs'), WITHOUT, '--kit', path.join(tmp, 'no-kit')], { stdio: 'pipe' });
   ok('without a kit there is no mood.js', !fs.existsSync(path.join(WITHOUT, 'mood.js')));
-  for (const p of ['index.html', 'demo.html']) {
+  for (const p of ['index.html']) {
     ok('without a kit ' + p + ' is the repository\'s, byte for byte',
       fs.readFileSync(path.join(WITHOUT, p), 'utf8') === fs.readFileSync(path.join(ROOT, p), 'utf8'));
   }
@@ -62,7 +62,7 @@ function serve(dir) {
   ok('with a kit it finds the reader and the model', /reader\.ts \+ MoodRecognition\.json/.test(log), log.trim());
   const js = fs.readFileSync(path.join(WITH, 'mood.js'), 'utf8');
   ok('the bundle keeps the kit\'s notices in its header', /Libraries\.dev Model License/.test(js) && /Copyright \(c\) 2026/.test(js));
-  for (const p of ['index.html', 'demo.html']) {
+  for (const p of ['index.html']) {
     ok(p + ' loads mood.js, stamped', /<script src="mood\.js\?v=[0-9a-f]{8}" defer><\/script>\n<\/body>/.test(fs.readFileSync(path.join(WITH, p), 'utf8')));
   }
 
@@ -101,8 +101,8 @@ function serve(dir) {
     ok('lost: the card comes up', await cardUp(p));
     ok('and says what it is for', /Looking for something/.test(await cardText(p)), await cardText(p));
     const links = await p.$$eval('.nudge--mood a', as => as.map(a => a.getAttribute('href')));
-    ok('with the way out: work, robots, résumé, email',
-      links.length === 4 && links[0] === '#work' && links[1] === 'demo.html' && links[2] === 'Resume.pdf' && /^mailto:/.test(links[3]), links.join(' '));
+    ok('with the way out: research, résumé, email',
+      links.length === 3 && links[0] === '#research' && links[1] === 'Resume.pdf' && /^mailto:/.test(links[2]), links.join(' '));
     ok('and is ignored by the reader', await p.$eval('.nudge--mood', n => n.hasAttribute('data-mood-ignore')));
 
     await read(p, { mood: null, reaction: 0.1 });
@@ -146,26 +146,6 @@ function serve(dir) {
   {
     const { c, p } = await open({ timezoneId: 'America/New_York', hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }, '/');
     ok('a touch screen: no reader', !(await p.evaluate(() => window.__moodStandIn || null)));
-    await c.close();
-  }
-
-  console.log('\nD. the robots page, while Python loads');
-  {
-    // A runtime that never finishes arriving: pyodide.js is a parser-blocking
-    // script, so it is answered with a loadPyodide that never resolves rather
-    // than left hanging, which would stall every script after it.
-    const { c, p, errors } = await open({ timezoneId: 'America/Los_Angeles' }, '/demo.html', ctx => Promise.all([
-      ctx.route(/cdn\.jsdelivr\.net\/pyodide\/.*\/pyodide\.js/, rt => rt.fulfill({ status: 200, contentType: 'text/javascript',
-        body: 'window.loadPyodide = function () { return new Promise(function () {}); };' })),
-      ctx.route(/raw\.githubusercontent\.com/, rt => rt.abort()),
-    ]));
-    ok('the Run button is locked', await p.$eval('#run', b => b.disabled));
-    await read(p, { mood: null, reaction: 0.4, fastKind: 'disabled' });
-    await p.waitForTimeout(400);
-    ok('pressing it: the card says why', await cardUp(p) && /still loading/.test(await cardText(p)), await cardText(p));
-    const links = await p.$$eval('.nudge--mood a', as => as.map(a => a.getAttribute('href')));
-    ok('with the way back', links[0] === './' && links.includes('Resume.pdf'), links.join(' '));
-    ok('no page errors', errors.length === 0, errors.join(' | '));
     await c.close();
   }
 

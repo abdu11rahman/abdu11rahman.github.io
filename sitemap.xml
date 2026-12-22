@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The pages worth finding: the home page, the demos and the CV.
+<!-- The pages worth finding: the home page and the CV.
      No lastmod: Google only uses it when it is consistently accurate, and a
      date kept by hand goes stale the first time a page changes without it.
      No priority or changefreq either, because Google ignores both. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://abdu11rahman.github.io/</loc></url>
-  <url><loc>https://abdu11rahman.github.io/demo.html</loc></url>
   <url><loc>https://abdu11rahman.github.io/Resume.pdf</loc></url>
 </urlset>

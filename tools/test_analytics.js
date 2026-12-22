@@ -145,7 +145,7 @@ const srv = http.createServer((rq, rs) => {
         if (body) { try { JSON.parse(body).forEach(e => sent.push(e)); } catch (e) {} }
         route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
       });
-      await p.goto(BASE + '/', { waitUntil: 'load', referer: BASE + '/demo.html' });
+      await p.goto(BASE + '/', { waitUntil: 'load', referer: BASE + '/Resume.pdf' });
       await p.waitForTimeout(1800);
       const pv = sent.find(e => e.kind === 'pageview');
       ok('an internal referrer counts as none', pv && !pv.ref, JSON.stringify(pv && pv.ref));
@@ -188,43 +188,6 @@ const srv = http.createServer((rq, rs) => {
     await p.goto(BASE + '/', { waitUntil: 'load' });
     await p.waitForTimeout(1800);
     ok(name + ' sends nothing at all', sent.length === 0, String(sent.length));
-    await c.close();
-  }
-
-  console.log('\nD. demos: touched, then actually used');
-  {
-    const c = await br.newContext();
-    const { p, sent } = await open(c, BASE + '/demo.html');
-    await p.waitForTimeout(700);
-
-    const sec = await p.$('[data-demo="reach"]');
-    await sec.scrollIntoViewIfNeeded();
-    await p.waitForTimeout(400);
-    await sec.click({ position: { x: 12, y: 12 }, force: true });
-    // Waited for, not slept on. The event is queued on the pointerdown, but it
-    // leaves on the beacon's one second timer, and on this page that timer is
-    // queued behind Pyodide booting on the main thread. A fixed 1.6 s missed it
-    // and reported a click that had registered as one that had not.
-    const opened = () => sent.some(e => e.kind === 'demo_start' && e.label === 'reach');
-    for (let t = 0; t < 30000 && !opened(); t += 250) await p.waitForTimeout(250);
-    ok('touching a demo opens it', opened(), kinds(sent));
-    const opens = sent.filter(e => e.kind === 'demo_start').length;
-
-    await sec.click({ position: { x: 20, y: 20 }, force: true });
-    await p.waitForTimeout(500);
-    ok('touching it again does not re-open it',
-      sent.filter(e => e.kind === 'demo_start').length === opens, String(opens));
-
-    ok('a demo not touched is not reported',
-      !sent.some(e => e.kind === 'demo_start' && e.label === 'terrain'),
-      sent.filter(e => e.kind === 'demo_start').map(e => e.label).join());
-
-    // Five seconds of visible screen is the bar for "engaged"; the flush runs
-    // on its own timer, so this waits past both.
-    await p.waitForTimeout(9000);
-    const done = sent.find(e => e.kind === 'demo_done' && e.label === 'reach');
-    ok('five seconds on screen makes it engaged', !!done, kinds(sent));
-    ok('and it carries engaged time, not wall clock', done && done.ms >= 5000 && done.ms < 30000, JSON.stringify(done));
     await c.close();
   }
 

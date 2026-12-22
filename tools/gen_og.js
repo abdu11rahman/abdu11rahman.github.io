@@ -61,7 +61,7 @@ const ROLE = [
   'Advanced Robotics and AI Intern, Siemens',
 ];
 const SITE = 'abdu11rahman.github.io';
-const INSIDE = 'Selected projects · Measurements · Interactive demos';
+const INSIDE = 'Research · Benchmarks · CV';
 
 function card(css) {
   return `<!doctype html><meta charset="utf-8"><style>

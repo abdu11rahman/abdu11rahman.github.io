@@ -16,8 +16,7 @@ Built from the repository and the live site on 2026-12-22. Every fact names its 
 ## Pages
 | URL | Role | Indexed? |
 |---|---|---|
-| `/` (`index.html`) | Profile: about, 12 selected projects, measurements, experience, skills, contact | wanted |
-| `/demo.html` | Five repositories running in the browser through Pyodide | wanted |
+| `/` (`index.html`) | Academic homepage: about, news, research (12 projects), benchmarks, education, experience, skills | wanted |
 | `/Resume.pdf` | The CV | wanted |
 | `/404.html`, `/written.html`, `/admin.html` | Not found, a forward to `/`, the traffic dashboard | noindex |
 
@@ -29,3 +28,6 @@ Built from the repository and the live site on 2026-12-22. Every fact names its 
 
 ## Competitors (for the name and the handle)
 See `keyword-map.csv`. For a personal site the competition is other pages that answer a search for this name: other people named Mohammed Abdul Rahman or Abdul Rahman, and this person's own profiles elsewhere (GitHub, LinkedIn), which should link back here.
+
+## Site decisions
+- 2026-12-22: the demos page was removed at the owner's request; the site is one academic homepage. Do not add demos back.

@@ -68,11 +68,8 @@ function el(tag, cls, text) {
 }
 
 function start() {
-  var demo = document.body.classList.contains("runner-page");
   var mail = document.querySelector('a[href^="mailto:"]');
-  var links = demo
-    ? [["./", "Home page"], ["Resume.pdf", "CV"]]
-    : [["#work", "Selected projects"], ["demo.html", "Interactive demos"], ["Resume.pdf", "CV"]];
+  var links = [["#research", "Research"], ["Resume.pdf", "CV"]];
   if (mail) links.push([mail.getAttribute("href"), "Email"]);
 
   // A small card in the bottom corner. If another corner card is ever up it
@@ -138,7 +135,7 @@ function start() {
   // disabled until 24 MB of Python has arrived. Pressing it then is the
   // clearest frustration there is, and it has a plain answer.
   function blockedRun() {
-    var run = demo && document.getElementById("run");
+    var run = document.getElementById("run");
     if (!run || !run.disabled) return null;
     var label = (document.getElementById("run-label") || run).textContent || "";
     return /fail/i.test(label)

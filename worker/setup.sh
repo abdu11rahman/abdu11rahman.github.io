@@ -158,7 +158,6 @@ node -e '
   // which then fails silently, as a dashboard that never loads.
   const edits = [
     ["index.html", /data-analytics="[^"]*"/g,        `data-analytics="${url}/e"`],
-    ["demo.html",  /data-analytics="[^"]*"/g,        `data-analytics="${url}/e"`],
     ["admin.html", /^(\s*)var WORKER = "[^"]*";/gm, `$1var WORKER = "${url}";`],
   ];
 

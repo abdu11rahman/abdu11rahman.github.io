@@ -2,9 +2,7 @@
    forward. An academic homepage: one column of serif type on white, one red
    for links and section labels, rules instead of boxes, and no motion.
 
-   demo.html keeps style.css and demo.css for its instruments, and maps their
-   tokens onto the palette below (see the :root block at the top of demo.css),
-   so its chrome and the canvases demo.js draws use these same colours.
+   It is the only stylesheet: the home page, 404.html and admin.html share it.
 
    Contrast is gated, not eyeballed: tools/check_contrast.py reads the :root
    block below and checks every pair that carries text. */
@@ -249,3 +247,9 @@ a.nudge__b { display: inline-flex; align-items: center; }
   section { break-inside: auto; }
   .proj, tr { break-inside: avoid; }
 }
+
+/* News: a dated list, the date in its own column like the CV below. */
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1rem; margin: 0 0 .45rem; }
+.news time { color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 34rem) { .news li { grid-template-columns: 1fr; } }
