@@ -6,3 +6,4 @@
 - 2026-12-22 Fact check: the robot foundation model card now describes the current model (one action-native model, Qwen3 backbone, generation and value experts) and its measured state, in place of the replaced v1 and v2. https://abdu11rahman.github.io/#rfm
 - 2026-12-22 The demos page and its code are removed; the home page is an academic homepage (about, news, research, benchmarks, education, experience, skills); /demo.html leaves the sitemap. https://abdu11rahman.github.io/
 - 2026-12-22 Daily check: sitemap, robots.txt, verification file and Resume.pdf return 200; live index.html matches the repository; no console errors on the built home page apart from the worker refusing localhost; backlog item 1 closed. https://abdu11rahman.github.io/
+- 2026-12-22 Flagship skills: the owner named ROS and physical AI; the home page description, Open Graph description and JSON-LD `knowsAbout` now say them. https://abdu11rahman.github.io/
