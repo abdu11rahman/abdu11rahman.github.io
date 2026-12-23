@@ -7,3 +7,4 @@
 - 2026-12-22 The demos page and its code are removed; the home page is an academic homepage (about, news, research, benchmarks, education, experience, skills); /demo.html leaves the sitemap. https://abdu11rahman.github.io/
 - 2026-12-22 Daily check: sitemap, robots.txt, verification file and Resume.pdf return 200; live index.html matches the repository; no console errors on the built home page apart from the worker refusing localhost; backlog item 1 closed. https://abdu11rahman.github.io/
 - 2026-12-22 Flagship skills: the owner named ROS and physical AI; the home page description, Open Graph description and JSON-LD `knowsAbout` now say them. https://abdu11rahman.github.io/
+- 2026-12-23 Backlog: the owner finished the profile links, Search Console and project page decision, so seo/backlog.md is removed.
