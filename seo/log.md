@@ -8,3 +8,5 @@
 - 2026-12-22 Daily check: sitemap, robots.txt, verification file and Resume.pdf return 200; live index.html matches the repository; no console errors on the built home page apart from the worker refusing localhost; backlog item 1 closed. https://abdu11rahman.github.io/
 - 2026-12-22 Flagship skills: the owner named ROS and physical AI; the home page description, Open Graph description and JSON-LD `knowsAbout` now say them. https://abdu11rahman.github.io/
 - 2026-12-23 Backlog: the owner finished the profile links, Search Console and project page decision, so seo/backlog.md is removed.
+- 2026-12-23 CV links: the GitHub and LinkedIn links in Resume.pdf pointed at a file path on a Windows machine; only their targets changed, to the live profiles. The visible text still reads github.com/abdu7rahman, which needs a re-export from Word. https://abdu11rahman.github.io/Resume.pdf
+- 2026-12-23 Daily check: home page, Resume.pdf, sitemap, robots.txt and verification file return 200; live index.html matched the repository; no console errors at 1280px and 390px. GitHub, LinkedIn and YouTube links refuse automated requests, so they are not verified.
