@@ -98,9 +98,15 @@
     // A beacon is queued by the browser and survives the navigation. It gives
     // back no response, which costs nothing here -- a failure was already
     // swallowed rather than acted on.
+    //
+    // The beacon is typed text/plain although it carries JSON. A beacon is
+    // always sent with credentials, and a JSON type would make it preflight,
+    // which the worker's CORS headers refuse for a credentialed request. The
+    // call still returns true, so the events were lost and the fetch below
+    // never ran. The worker parses the body as JSON whatever its type says.
     if (navigator.sendBeacon) {
       try {
-        if (navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" }))) return;
+        if (navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain" }))) return;
       } catch (e) { /* fall through to fetch */ }
     }
     fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, mode: "cors",
