@@ -29,5 +29,9 @@ Built from the repository and the live site on 2026-12-22. Every fact names its 
 ## Competitors (for the name and the handle)
 See `keyword-map.csv`. For a personal site the competition is other pages that answer a search for this name: other people named Mohammed Abdul Rahman or Abdul Rahman, and this person's own profiles elsewhere (GitHub, LinkedIn), which should link back here.
 
+## Repositories
+- 2026-12-29: check visibility with `gh api -X GET search/repositories -f q='user:abdu11rahman'` (the `visibility` field). `git ls-remote` here is authenticated, so it succeeds on private repositories too. The four repositories linked before today are public, as is K.A.L.B-ros2.
+- Private on 2026-12-29, so not linked: autonomous-swerve, quadruped-learned-cost, robot-foundation-model, residual-rl-correction, bimanual-ur5-cell.
+
 ## Site decisions
 - 2026-12-22: the demos page was removed at the owner's request; the site is one academic homepage. Do not add demos back.
