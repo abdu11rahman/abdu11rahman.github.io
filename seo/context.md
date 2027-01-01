@@ -35,3 +35,7 @@ See `keyword-map.csv`. For a personal site the competition is other pages that a
 
 ## Site decisions
 - 2026-12-22: the demos page was removed at the owner's request; the site is one academic homepage. Do not add demos back.
+
+## Siemens internship dates
+- Ends January 12, 2027. Source: the owner, 2027-01-01.
+- From January 13, 2027, present it as past: the header line, About, both meta descriptions, the experience entry (date column included) and this file. Keep "June 2026 to January 2027".
